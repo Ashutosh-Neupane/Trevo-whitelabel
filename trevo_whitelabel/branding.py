@@ -91,3 +91,10 @@ def extend_bootinfo(bootinfo):
         pass
     # brand_name: appended to browser-tab titles by trevo_desk.bundle.js.
     bootinfo.trevo = {"show_form_sidebar": show_sidebar, "brand_name": "Trevo"}
+
+    # For desk front ends other than Frappe's own (they read the boot but not this app's Page):
+    # the whitelisted methods behind the Trevo home, so they can draw the same home.
+    bootinfo.home_api = {
+        "data": "trevo_whitelabel.desk.home.get_home_data",
+        "attention": "trevo_whitelabel.desk.home.get_attention",
+    }
