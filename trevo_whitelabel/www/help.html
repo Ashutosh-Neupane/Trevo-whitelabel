@@ -1,0 +1,30 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<style>
+	.trevo-help { height: calc(100vh - 56px); min-height: 480px; display: flex; flex-direction: column; }
+	.trevo-help iframe { flex: 1; width: 100%; border: 0; background: #fff; }
+	.trevo-help-bar { display: flex; justify-content: flex-end; padding: 6px 12px; font-size: 13px; }
+	.trevo-help-empty { max-width: 32rem; margin: 4rem auto; text-align: center; }
+</style>
+
+{% if help_src %}
+<div class="trevo-help">
+	<div class="trevo-help-bar">
+		<a href="{{ help_src | e }}" target="_blank" rel="noopener noreferrer">{{ _("Open in a new tab") }}</a>
+	</div>
+	<iframe
+		src="{{ help_src | e }}"
+		title="{{ _('Help') }}"
+		loading="lazy"
+		referrerpolicy="origin"
+		allow="clipboard-write"
+	></iframe>
+</div>
+{% else %}
+<div class="trevo-help-empty">
+	<h2>{{ _("Help is not available") }}</h2>
+	<p>{{ _("Ask your administrator to check the Help Centre address for this site.") }}</p>
+</div>
+{% endif %}
+{% endblock %}
