@@ -23,4 +23,8 @@ class TestHelpEmbed(IntegrationTestCase):
 
 	def test_only_https_is_framed(self):
 		self.assertIsNone(_src({"trevo_help_url": "http://x.example/help"}))
+		self.assertIsNone(_src({"trevo_help_url": "http://localhost.evil.example/help"}))
 		self.assertIsNone(_src({"trevo_help_url": "javascript:alert(1)"}))
+
+	def test_http_is_allowed_for_localhost_only(self):
+		self.assertEqual(_src({"trevo_help_url": "http://localhost:3000/help", "trevo_help_key": ""}), "http://localhost:3000/help")

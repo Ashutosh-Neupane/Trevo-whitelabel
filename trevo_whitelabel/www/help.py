@@ -14,6 +14,7 @@ def get_context(context):
 		raise frappe.Redirect
 
 	context.no_header = 1
+	context.no_footer = 1
 	context.title = _("Help")
 	context.help_src = get_help_src(frappe.form_dict.get("lang"))
 	context.metatags = {"robots": "noindex, nofollow"}
