@@ -11,20 +11,21 @@ Premium visual identity layer for Frappe/ERPNext v16. Transforms the standard sy
 
 ## 🛠 Installation
 
-1. Install the app on your site:
+1. Download and install the app:
    ```bash
+   bench get-app https://github.com/Ashutosh-Neupane/Trevo-whitelabel
    bench --site [your-site] install-app trevo_whitelabel
    ```
 
-2. Run the rebranding script to apply colors and naming:
+   Installing also applies the names and colors and repaints the icons. The same steps run again after every `bench migrate`.
+
+2. To run a step again by hand:
    ```bash
    bench --site [your-site] execute trevo_whitelabel.scripts.rebrand_to_trevo.run
-   ```
-
-3. Repaint system icons (optional but recommended):
-   ```bash
    bench --site [your-site] execute trevo_whitelabel.scripts.repaint_svgs.run
    ```
+
+> **Good to know:** repainting changes the SVG files of the other installed apps in place, and every migrate clears the custom HTML in **Website Settings → head HTML**. Use a site made for this branding.
 
 ## 📦 Asset Management (Docker)
 
